@@ -21,13 +21,13 @@
             line-height: 1.6;
         }
         .container { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
-        
+
         /* Header & Hero */
         header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem 0; }
         nav { display: flex; justify-content: space-between; align-items: center; }
         nav a { color: var(--text); text-decoration: none; font-weight: 500; margin-left: 1.5rem; }
         nav a:hover { color: var(--accent); }
-        
+
         .hero {
             padding: 4.5rem 0 3.5rem;
             display: flex;
@@ -39,24 +39,16 @@
         .hero h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
         .hero .subtitle { font-size: 1.25rem; color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
         .hero p { max-width: 650px; color: var(--muted); margin-bottom: 1.75rem; font-size: 1.05rem; }
-
-        .profile-pic {
-            width: 165px;
-            height: 165px;
+        .hero-img {
+            width: 190px;
+            height: 190px;
             border-radius: 50%;
             object-fit: cover;
-            object-position: center 20%;
             border: 3px solid var(--surface);
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
             flex-shrink: 0;
         }
 
-        @media (max-width: 720px) {
-            .hero { flex-direction: column-reverse; text-align: center; padding: 3rem 0; }
-            .btn-group { justify-content: center; }
-            .profile-pic { width: 140px; height: 140px; }
-        }
-        
         .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
         .btn {
             display: inline-block; padding: 0.65rem 1.25rem; border-radius: 6px;
@@ -65,37 +57,43 @@
         .btn-primary { background: var(--accent); color: #fff; }
         .btn-outline { border: 1px solid var(--border); background: var(--surface); color: var(--text); }
         .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
-        
+
         /* Projects Grid */
         section { padding: 3rem 0; }
         h2 { font-size: 1.75rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; }
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
         .card {
             background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-            overflow: hidden; transition: transform 0.2s;
+            overflow: hidden; transition: transform 0.2s; display: flex; flex-direction: column;
         }
         .card:hover { transform: translateY(-3px); }
-        .card-img {
+        .card-img-container {
             height: 180px; background: #cbd5e1; display: flex; align-items: center;
-            justify-content: center; color: #475569; font-weight: 600;
+            justify-content: center; color: #475569; font-weight: 600; overflow: hidden;
         }
-        .card-body { padding: 1.25rem; }
+        .card-img-container img { width: 100%; height: 100%; object-fit: cover; }
+        .card-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
         .card-body h3 { margin-bottom: 0.5rem; font-size: 1.2rem; }
         .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
         .tag {
             background: #e0f2fe; color: #0369a1; font-size: 0.75rem;
             font-weight: 600; padding: 0.2rem 0.5rem; border-radius: 4px;
         }
-        .card-body p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+        .card-body p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; flex: 1; }
         .card-link { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
 
-        /* Skills & Background */
-        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+        /* Skills */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
         .skill-box { background: var(--surface); padding: 1.25rem; border: 1px solid var(--border); border-radius: 8px; }
         .skill-box h3 { font-size: 1.05rem; margin-bottom: 0.5rem; color: var(--accent); }
         .skill-box p { color: var(--muted); font-size: 0.9rem; }
 
         footer { text-align: center; padding: 2.5rem 0; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+
+        @media (max-width: 680px) {
+            .hero { flex-direction: column-reverse; text-align: center; padding: 3rem 0 2.5rem; }
+            .btn-group { justify-content: center; }
+        }
     </style>
 </head>
 <body>
@@ -103,10 +101,11 @@
     <header>
         <div class="container">
             <nav>
-                <a href="index.html" style="margin-left: 0; font-weight: 700;">JOHAN LJUNGBERG</a>
+                <strong><a href="index.html" style="margin-left:0;">JOHAN LJUNGBERG</a></strong>
                 <div>
                     <a href="#projects">Projects</a>
                     <a href="#skills">Competencies</a>
+                    <a href="certificates.html">Certificates</a>
                     <a href="contact.html">Contact</a>
                 </div>
             </nav>
@@ -117,66 +116,70 @@
         <div class="hero">
             <div class="hero-text">
                 <h1>Hi, I'm Johan Ljungberg.</h1>
-                <div class="subtitle">M.Sc. Student in Mechanical Engineering, Applied Mechanics</div>
-                <p>
-                    4th-year mechanical engineering student at Linköping University specializing in applied mechanics. 
-                    My focus lies in solid mechanics and finite element simulation, backed by coursework in computational mechanics, damage mechanics, advanced FEM, composite materials, and vehicle dynamics. 
-                    I also serve as a Teaching Assistant in Solid Mechanics and Linear Algebra, and broadened my perspective during an exchange semester covering innovation management and Frontiers of Artificial Intelligence of Things.
-                </p>
+                <div class="subtitle">M.Sc. Mechanical Engineering Student • Applied Mechanics</div>
+                <p>Fourth-year Mechanical Engineering student at Linköping University, specializing in Applied Mechanics. My studies and interests cover solid mechanics, computational and damage mechanics, advanced FEM, composite materials, and vehicle dynamics. I work as a Teaching Assistant in Solid Mechanics and Linear Algebra, and I broadened my perspective during an exchange semester studying the Frontiers of Artificial Intelligence of Things, innovation management and Chinese.</p>
                 <div class="btn-group">
                     <a href="#projects" class="btn btn-primary">View Projects</a>
                     <a href="resume.pdf" class="btn btn-outline" target="_blank">Download Resume</a>
-                    <a href="https://www.linkedin.com/in/johan-ljungberg-bb9386387" class="btn btn-outline" target="_blank">LinkedIn</a>
                     <a href="certificates.html" class="btn btn-outline">Certificates</a>
+                    <a href="contact.html" class="btn btn-outline">Contact</a>
                 </div>
             </div>
-            <img src="images/profile.jpg" alt="Johan Ljungberg" class="profile-pic">
+            <img src="images/profile.jpg" alt="Johan Ljungberg" class="hero-img">
         </div>
 
         <section id="projects">
-            <h2>Simulation & Engineering Projects</h2>
+            <h2>Engineering Projects</h2>
             <div class="grid">
-                
-                <!-- Project 1 Placeholder -->
+
+                <!-- Project 1 -->
                 <div class="card">
-                    <div class="card-img">Project 1 Visual</div>
+                    <div class="card-img-container">
+                        <img src="images/helios-hero.jpg" alt="The Firefighting Robot" onerror="this.parentElement.innerHTML='Helios 3.0'">
+                    </div>
                     <div class="card-body">
-                        <h3>Structural FEA Project</h3>
+                        <h3>The Firefighting Robot</h3>
                         <div class="tags">
-                            <span class="tag">ANSYS</span>
-                            <span class="tag">Solid Mechanics</span>
-                            <span class="tag">FEA</span>
+                            <span class="tag">Mechatronics</span>
+                            <span class="tag">Control Systems</span>
+                            <span class="tag">LoRa RF</span>
+                            <span class="tag">SLAM Prep</span>
                         </div>
-                        <p>Placeholder summary—we will replace this with your actual simulation setup, boundary conditions, and results.</p>
-                        <a href="#" class="card-link">Read Case Study →</a>
+                        <p>Mechanical engineering bachelor thesis in which I, together with two teammates, developed the control system, custom handheld controller, and long-range radio link for Helios 3.0—laying the groundwork for future autonomous SLAM navigation.</p>
+                        <a href="project1.html" class="card-link">Read Case Study →</a>
                     </div>
                 </div>
 
-                <!-- Project 2 Placeholder -->
+                <!-- Project 2 -->
                 <div class="card">
-                    <div class="card-img">Project 2 Visual</div>
+                    <div class="card-img-container">
+                        FEA / CAD Image 2
+                    </div>
                     <div class="card-body">
-                        <h3>Thermal / Heat Transfer Analysis</h3>
+                        <h3>Structural FEA &amp; Topology Optimization</h3>
                         <div class="tags">
-                            <span class="tag">Thermal Simulation</span>
-                            <span class="tag">Creo</span>
+                            <span class="tag">ANSYS Mechanical</span>
+                            <span class="tag">Creo Parametric</span>
                             <span class="tag">MATLAB</span>
                         </div>
-                        <p>Placeholder summary—ready for your heat transfer modeling, mesh convergence, and validation findings.</p>
+                        <p>Performed static structural and modal analysis to reduce component mass while maintaining target safety factors under peak load cases.</p>
                         <a href="#" class="card-link">Read Case Study →</a>
                     </div>
                 </div>
 
-                <!-- Project 3 Placeholder -->
+                <!-- Project 3 -->
                 <div class="card">
-                    <div class="card-img">Project 3 Visual</div>
+                    <div class="card-img-container">
+                        Thermal / CFD Image 3
+                    </div>
                     <div class="card-body">
-                        <h3>Bachelor Thesis / Mechanics</h3>
+                        <h3>Thermal &amp; Fluid System Simulation</h3>
                         <div class="tags">
-                            <span class="tag">Computational Mechanics</span>
-                            <span class="tag">Materials</span>
+                            <span class="tag">ANSYS Thermal / CFD</span>
+                            <span class="tag">Applied Mechanics</span>
+                            <span class="tag">MATLAB</span>
                         </div>
-                        <p>Placeholder summary—we can highlight your 18 hp Bachelor Thesis or computational mechanics coursework here.</p>
+                        <p>Modeled steady-state and transient heat transfer across finned cooling geometries to improve thermal dissipation efficiency.</p>
                         <a href="#" class="card-link">Read Case Study →</a>
                     </div>
                 </div>
@@ -188,16 +191,16 @@
             <h2>Technical Competencies</h2>
             <div class="skills-grid">
                 <div class="skill-box">
-                    <h3>Simulation & Mechanics</h3>
-                    <p>ANSYS (Structural & Thermal FEA), Advanced FEM, Computational Mechanics, Solid Mechanics, Damage & Life Analysis, Composite Materials, Multibody & Vehicle Dynamics</p>
+                    <h3>Simulation &amp; Analysis</h3>
+                    <p>ANSYS Mechanical (Static Structural, Modal, Thermal), Finite Element Analysis (FEA), MATLAB, Python</p>
                 </div>
                 <div class="skill-box">
-                    <h3>CAD & Programming</h3>
-                    <p>Creo, CAD Modeling, MATLAB and Python Programming, Automatic Control, Mechatronics, Embedded Systems & AIoT</p>
+                    <h3>CAD &amp; Mechanical Design</h3>
+                    <p>Creo Parametric, SolidWorks, Tolerance &amp; GD&amp;T Analysis, Design for Manufacturing (DFM)</p>
                 </div>
                 <div class="skill-box">
-                    <h3>Academic & Leadership</h3>
-                    <p>Teaching Assistant in Solid Mechanics (IEI) & Linear Algebra (MAI) at Linköping University; Innovation & Production Management; Former Full-Time Soldier (Swedish Armed Forces)</p>
+                    <h3>Prototyping &amp; Control</h3>
+                    <p>Mechatronics, Embedded Electronics, RF Telemetry (LoRa), Motor Drives, Sensor Integration</p>
                 </div>
             </div>
         </section>
@@ -205,7 +208,7 @@
 
     <footer>
         <div class="container">
-            <p>© 2026 Johan Ljungberg • Mechanical Engineer</p>
+            <p>© 2026 Johan Ljungberg • Mechanical Engineering</p>
         </div>
     </footer>
 

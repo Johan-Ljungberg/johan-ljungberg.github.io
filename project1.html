@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Firefighting Robot | Johan Ljungberg</title>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --accent: #0284c7;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
+        .container { max-width: 800px; margin: 0 auto; padding: 0 1.5rem; }
+
+        header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem 0; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        nav a { color: var(--text); text-decoration: none; font-weight: 500; margin-left: 1.5rem; }
+        nav a:hover { color: var(--accent); }
+        .back-link { display: inline-block; margin-top: 2rem; color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+
+        .project-header { padding: 1.5rem 0 2rem; border-bottom: 1px solid var(--border); }
+        .project-header h1 { font-size: 2rem; margin-bottom: 0.75rem; line-height: 1.25; }
+        .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.25rem; }
+        .tag {
+            background: #e0f2fe; color: #0369a1; font-size: 0.78rem;
+            font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 4px;
+        }
+        .metrics-bar {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 1rem; margin-top: 1.5rem;
+        }
+        .metric-card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 8px; padding: 1rem;
+        }
+        .metric-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
+        .metric-value { font-size: 1.15rem; font-weight: 700; color: var(--text); margin-top: 0.2rem; }
+
+        .content { padding: 2rem 0 3rem; }
+        .content h2 { font-size: 1.35rem; margin: 2rem 0 0.75rem; color: var(--text); }
+        .content p { color: var(--muted); margin-bottom: 1rem; font-size: 1.02rem; }
+        .content ul { margin: 0 0 1.25rem 1.4rem; color: var(--muted); }
+        .content li { margin-bottom: 0.5rem; }
+
+        .figure {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 8px; padding: 1rem; margin: 1.5rem 0;
+        }
+        .figure img { width: 100%; max-height: 420px; object-fit: contain; border-radius: 4px; display: block; margin: 0 auto; }
+        .caption { font-size: 0.85rem; color: var(--muted); margin-top: 0.65rem; text-align: center; }
+
+        footer { text-align: center; padding: 2.5rem 0; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <strong><a href="index.html" style="margin-left:0;">JOHAN LJUNGBERG</a></strong>
+                <div>
+                    <a href="index.html#projects">Projects</a>
+                    <a href="certificates.html">Certificates</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <a href="index.html#projects" class="back-link">← Back to All Projects</a>
+
+        <div class="project-header">
+            <h1>The Firefighting Robot</h1>
+            <div class="tags">
+                <span class="tag">B.Sc. Thesis</span>
+                <span class="tag">Linköping University</span>
+                <span class="tag">Mechatronics</span>
+                <span class="tag">Motor Control</span>
+                <span class="tag">Autonomous SLAM Prep</span>
+            </div>
+            <p style="color: var(--muted); font-size: 1.08rem;">Mechanical engineering bachelor thesis in which I, together with two teammates, developed the control system for the firefighting robot Helios 3.0. We built a custom handheld controller and a long-range radio link with an automatic emergency stop if contact is lost. Working with the team that integrated the LiDAR sensor, we also laid the groundwork for future autonomous SLAM navigation. The project was one of six parallel team projects, with 18 students in total, developing the robot.</p>
+
+            <div class="metrics-bar">
+                <div class="metric-card">
+                    <div class="metric-label">Project</div>
+                    <div class="metric-value">B.Sc. Thesis • LiU</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Wireless Range</div>
+                    <div class="metric-value">350 m Outdoor</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Response Latency</div>
+                    <div class="metric-value">75 ms</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="figure">
+                <img src="images/helios-hero.jpg" alt="The Firefighting Robot">
+                <div class="caption">Figure 1: Helios 3.0 tracked firefighting robot platform. Photo: Thor Balkhed, Linköping University</div>
+            </div>
+
+            <h2>Overview & Goal</h2>
+            <p>When fires involve explosive hazards like gas cylinders, rescue crews must stay outside a 300-meter safety perimeter. Working with requirements from the local fire department, our sub-team took the existing mechanical chassis—which previously had no active drive control—and made the robot fully operational from safe distances, while preparing the system for future autonomous driving.</p>
+
+            <h2>Control System & Wireless Testing</h2>
+            <p>We prototyped and field-tested Bluetooth, Wi-Fi, and 868 MHz LoRa radio links in real outdoor and indoor environments. LoRa was chosen for drive control because it easily cleared the 300-meter range requirement (reaching ~350 m outdoors) and maintained reliable wall penetration with low latency (~75 ms), while Wi-Fi was separated out for live camera video.</p>
+
+            <div class="figure">
+                <img src="images/helios-controller.jpg" alt="Custom Handheld Controller">
+                <div class="caption">Figure 2: Custom handheld controller with dual track joysticks, master speed slider, and LoRa transceiver.</div>
+            </div>
+
+            <h2>Key Engineering Work</h2>
+            <ul>
+                <li><strong>Drivetrain & Braking Calibration:</strong> Diagnosed a faulty motor driver, replaced it, and re-wired and calibrated the mirrored brushless track motors so the robot could drive straight and apply dynamic braking evenly on slopes and stairs.</li>
+                <li><strong>Custom Handheld Controller:</strong> Built an ergonomic dual-joystick controller with a master speed slider for intuitive maneuvering and tight zero-radius turns.</li>
+                <li><strong>Automatic Fail-Safe:</strong> Designed a control state machine that immediately cuts motor power and engages braking if wireless contact is lost.</li>
+                <li><strong>Autonomous Driving (SLAM) & LiDAR Prep:</strong> Integrated a 3D LiDAR sensor on the robot in collaboration with a parallel project group and defined the onboard compute architecture needed for future SLAM-based autonomous navigation.</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Johan Ljungberg • Mechanical Engineering</p>
+        </div>
+    </footer>
+
+</body>
+</html>
