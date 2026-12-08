@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificates | Johan Ljungberg</title>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --accent: #0284c7;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .container { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+        header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem 0; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        nav a { color: var(--text); text-decoration: none; font-weight: 500; margin-left: 1.5rem; }
+        nav a:hover { color: var(--accent); }
+
+        .page-content { padding: 4.5rem 0; max-width: 720px; }
+        h1 { font-size: 2.2rem; margin-bottom: 0.75rem; }
+        p.intro { color: var(--muted); margin-bottom: 2rem; font-size: 1.05rem; }
+
+        .cert-card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+            padding: 1.5rem; margin-bottom: 1.25rem;
+        }
+        .cert-card .date { font-size: 0.85rem; color: var(--accent); font-weight: 600; margin-bottom: 0.25rem; }
+        .cert-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .cert-card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+        .btn-small {
+            display: inline-block; padding: 0.45rem 0.9rem; border-radius: 5px;
+            border: 1px solid var(--border); background: var(--bg); color: var(--text);
+            text-decoration: none; font-weight: 600; font-size: 0.85rem;
+        }
+        .btn-small:hover { border-color: var(--accent); color: var(--accent); }
+
+        .back-link { display: inline-block; margin-top: 1.5rem; color: var(--muted); text-decoration: none; font-weight: 500; }
+        .back-link:hover { color: var(--accent); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" style="margin-left: 0; font-weight: 700;">JOHAN LJUNGBERG</a>
+                <div>
+                    <a href="index.html#projects">Projects</a>
+                    <a href="index.html#skills">Competencies</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-content">
+            <h1>Certificates</h1>
+            <p class="intro">Completed exchange programs and certifications.</p>
+
+            <!-- Certificate 1 -->
+            <div class="cert-card">
+                <div class="date">Aug 2026 – Jan 2027 • National Taiwan University (NTU)</div>
+                <h3>Exchange Student Program — Department of Mechanical Engineering</h3>
+                <p>Completed one full exchange semester in the College of Engineering at Taiwan's top-ranked university, NTU, focusing on Frontiers of Artificial Intelligence of Things, Innovation Management and General Chinese.</p>
+                <a href="ntu-certificate.pdf" class="btn-small" target="_blank">View Certificate (PDF) →</a>
+            </div>
+
+            <!-- Add future certificates by copying a .cert-card block above -->
+
+            <a href="index.html" class="back-link">← Back to Portfolio</a>
+        </div>
+    </main>
+
+</body>
+</html>
