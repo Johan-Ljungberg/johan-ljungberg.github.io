@@ -120,8 +120,8 @@
             <p>We trained our models on over 8 million 10-minute station status intervals alongside 34.7 million historical trip records, hourly weather observations, and major local event schedules. To avoid artificial accuracy spikes, we enforced strict chronological splits and tested four approaches, from a simple persistence baseline up to neural networks and XGBoost, before deploying the winning XGBoost model into a live Python and SQLite polling pipeline.</p>
 
             <div class="figure">
-                <img src="images/youbike-results.png" alt="Live Prediction System and Rush-Hour Performance">
-                <div class="caption">Figure 2: Real-time polling architecture and shortage detection performance during live validation.</div>
+                <img src="images/youbike-results.jpg" alt="Live Prediction System and Rush-Hour Performance">
+                <div class="caption">Figure 2: End-to-end real-time data pipeline polling Taipei's open bike and weather APIs to generate 30-minute station shortage warnings.</div>
             </div>
 
             <h2>Key Engineering Work</h2>
