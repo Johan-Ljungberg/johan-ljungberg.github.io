@@ -22,78 +22,69 @@
         }
         .container { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
 
-        /* Header & Hero */
-        header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem 0; }
+        /* Navigation */
+        header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem 0; position: sticky; top: 0; z-index: 10; }
         nav { display: flex; justify-content: space-between; align-items: center; }
         nav a { color: var(--text); text-decoration: none; font-weight: 500; margin-left: 1.5rem; }
         nav a:hover { color: var(--accent); }
 
-        .hero {
-            padding: 4.5rem 0 3.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 2.5rem;
-        }
-        .hero-text { flex: 1; }
-        .hero h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
-        .hero .subtitle { font-size: 1.25rem; color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
-        .hero p { max-width: 650px; color: var(--muted); margin-bottom: 1.75rem; font-size: 1.05rem; }
-        .hero-img {
-            width: 190px;
-            height: 190px;
+        /* Hero Section */
+        .hero { padding: 4.5rem 0 3.5rem; border-bottom: 1px solid var(--border); }
+        .hero-flex { display: flex; align-items: center; gap: 2.25rem; }
+        .profile-pic {
+            width: 155px;
+            height: 155px;
             border-radius: 50%;
             object-fit: cover;
+            object-position: center 20%;
             border: 3px solid var(--surface);
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
             flex-shrink: 0;
         }
-
-        .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .hero h1 { font-size: 2.5rem; line-height: 1.2; margin-bottom: 0.4rem; }
+        .subtitle { font-size: 1.15rem; color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
+        .hero p { font-size: 1.05rem; color: var(--muted); max-width: 680px; margin-bottom: 1.75rem; }
+        .btn-group { display: flex; gap: 0.75rem; flex-wrap: wrap; }
         .btn {
             display: inline-block; padding: 0.65rem 1.25rem; border-radius: 6px;
             text-decoration: none; font-weight: 600; font-size: 0.95rem;
+            border: 1px solid var(--border); background: var(--surface); color: var(--text);
+            transition: border-color 0.2s, color 0.2s;
         }
-        .btn-primary { background: var(--accent); color: #fff; }
-        .btn-outline { border: 1px solid var(--border); background: var(--surface); color: var(--text); }
-        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+        .btn:hover { border-color: var(--accent); color: var(--accent); }
+        .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .btn-primary:hover { background: #0369a1; color: #fff; }
+
+        /* Sections */
+        section { padding: 3.5rem 0; border-bottom: 1px solid var(--border); }
+        h2 { font-size: 1.65rem; margin-bottom: 1.5rem; }
 
         /* Projects Grid */
-        section { padding: 3rem 0; }
-        h2 { font-size: 1.75rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
         .card {
             background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-            overflow: hidden; transition: transform 0.2s; display: flex; flex-direction: column;
-            max-width: 480px;
+            overflow: hidden; display: flex; flex-direction: column;
         }
-        .card:hover { transform: translateY(-3px); }
-        .card-img-container {
-            height: 210px; background: #cbd5e1; display: flex; align-items: center;
-            justify-content: center; color: #475569; font-weight: 600; overflow: hidden;
-        }
-        .card-img-container img { width: 100%; height: 100%; object-fit: cover; }
+        .card img { width: 100%; height: 190px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
         .card-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
-        .card-body h3 { margin-bottom: 0.5rem; font-size: 1.2rem; }
+        .card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
         .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
-        .tag {
-            background: #e0f2fe; color: #0369a1; font-size: 0.75rem;
-            font-weight: 600; padding: 0.2rem 0.5rem; border-radius: 4px;
-        }
-        .card-body p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; flex: 1; }
-        .card-link { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+        .tag { background: #e0f2fe; color: #0369a1; font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.5rem; border-radius: 4px; }
+        .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.25rem; flex: 1; }
+        .card-link { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+        .card-link:hover { text-decoration: underline; }
 
-        /* Skills */
-        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
-        .skill-box { background: var(--surface); padding: 1.25rem; border: 1px solid var(--border); border-radius: 8px; }
-        .skill-box h3 { font-size: 1.05rem; margin-bottom: 0.5rem; color: var(--accent); }
-        .skill-box p { color: var(--muted); font-size: 0.9rem; }
+        /* Skills Grid */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+        .skill-box { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; }
+        .skill-box h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+        .skill-box p { color: var(--muted); font-size: 0.92rem; }
 
-        footer { text-align: center; padding: 2.5rem 0; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+        footer { text-align: center; padding: 2.5rem 0; color: var(--muted); font-size: 0.9rem; }
 
         @media (max-width: 680px) {
-            .hero { flex-direction: column-reverse; text-align: center; padding: 3rem 0 2.5rem; }
-            .btn-group { justify-content: center; }
+            .hero-flex { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+            .profile-pic { width: 120px; height: 120px; }
         }
     </style>
 </head>
@@ -114,48 +105,66 @@
     </header>
 
     <main class="container">
-        <div class="hero">
-            <div class="hero-text">
-                <h1>Hi, I'm Johan Ljungberg.</h1>
-                <div class="subtitle">M.Sc. Mechanical Engineering Student • Applied Mechanics</div>
-                <p>Fourth-year Mechanical Engineering student at Linköping University, specializing in Applied Mechanics. My studies and interests cover solid mechanics, computational and damage mechanics, advanced FEM, composite materials, and vehicle dynamics. I work as a Teaching Assistant in Solid Mechanics and Linear Algebra, and I broadened my perspective during an exchange semester studying the Frontiers of Artificial Intelligence of Things, innovation management and Chinese.</p>
-                <div class="btn-group">
-                    <a href="#projects" class="btn btn-primary">View Projects</a>
-                    <a href="https://www.linkedin.com/in/johan-ljungberg-687260336" class="btn btn-outline" target="_blank">LinkedIn</a>
-                    <a href="resume.pdf" class="btn btn-outline" target="_blank">Resume</a>
-                    <a href="certificates.html" class="btn btn-outline">Certificates</a>
-                    <a href="contact.html" class="btn btn-outline">Contact</a>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-flex">
+                <img src="images/profile.jpg" alt="Johan Ljungberg" class="profile-pic">
+                <div>
+                    <h1>Johan Ljungberg</h1>
+                    <div class="subtitle">M.Sc. Student in Mechanical Engineering, Applied Mechanics</div>
+                    <p>4th-year mechanical engineering student at Linköping University specializing in applied mechanics. My focus lies in solid mechanics and finite element simulation, backed by coursework in computational mechanics, damage mechanics, advanced FEM, composite materials, and vehicle dynamics. I also serve as a Teaching Assistant in Solid Mechanics and Linear Algebra, and broadened my perspective during an exchange semester covering innovation management and Frontiers of Artificial Intelligence of Things.</p>
+                    <div class="btn-group">
+                        <a href="#projects" class="btn btn-primary">View Projects</a>
+                        <a href="https://www.linkedin.com/in/johan-ljungberg-bb9386387" class="btn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="certificates.html" class="btn">Certificates</a>
+                        <a href="resume.pdf" class="btn" target="_blank">Resume</a>
+                    </div>
                 </div>
             </div>
-            <img src="images/profile.jpg" alt="Johan Ljungberg" class="hero-img">
-        </div>
+        </section>
 
+        <!-- Projects -->
         <section id="projects">
-            <h2>Engineering Projects</h2>
-            <div class="grid">
+            <h2>Selected Projects</h2>
+            <div class="projects-grid">
 
-                <!-- Project 1 -->
+                <!-- Project 1 (Left) -->
                 <div class="card">
-                    <div class="card-img-container">
-                        <img src="images/helios-hero.jpg" alt="Helios 3.0: The Firefighting Robot" onerror="this.parentElement.innerHTML='Helios 3.0'">
-                    </div>
+                    <img src="images/helios-hero.jpg" alt="Helios 3.0: The Firefighting Robot">
                     <div class="card-body">
                         <h3>Helios 3.0: The Firefighting Robot</h3>
                         <div class="tags">
+                            <span class="tag">B.Sc. Thesis</span>
                             <span class="tag">Mechatronics</span>
-                            <span class="tag">Control Systems</span>
-                            <span class="tag">LoRa RF</span>
-                            <span class="tag">SLAM Prep</span>
+                            <span class="tag">Motor Control</span>
+                            <span class="tag">Autonomous SLAM Prep</span>
                         </div>
-                        <p>Mechanical engineering bachelor thesis in which I, together with two teammates, developed the control system, custom handheld controller, and long-range radio link for Helios 3.0—laying the groundwork for future autonomous SLAM navigation.</p>
+                        <p>Mechanical engineering bachelor thesis in which I, together with two teammates, developed the control system for the firefighting robot Helios 3.0. We built a custom handheld controller and a long-range radio link with an automatic emergency stop if contact is lost. Working with the team that integrated the LiDAR sensor, we also laid the groundwork for future autonomous SLAM navigation. The project was one of six parallel team projects, with 18 students in total, developing the robot.</p>
                         <a href="project1.html" class="card-link">Read Case Study →</a>
+                    </div>
+                </div>
+
+                <!-- Project 2 (Right) -->
+                <div class="card">
+                    <img src="images/youbike-hero.jpg" alt="Real-Time 30-Minute YouBike Availability Prediction using AI">
+                    <div class="card-body">
+                        <h3>Real-Time 30-Minute YouBike Availability Prediction using AI</h3>
+                        <div class="tags">
+                            <span class="tag">Exchange Project • NTU</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">XGBoost</span>
+                            <span class="tag">Real-Time IoT Pipeline</span>
+                        </div>
+                        <p>Exchange course project at National Taiwan University in which I, together with a teammate, built a live machine learning system that forecasts bike and dock shortages 30 minutes ahead across ~375 YouBike stations in Taipei. Combining historical station telemetry, weather observations, and local event data, our live pipeline caught up to 70% of rush-hour bike shortages with over 20 minutes of advance warning.</p>
+                        <a href="project2.html" class="card-link">Read Case Study →</a>
                     </div>
                 </div>
 
             </div>
         </section>
 
-        <section id="skills">
+        <!-- Technical Competencies -->
+        <section id="skills" style="border-bottom: none;">
             <h2>Technical Competencies</h2>
             <div class="skills-grid">
                 <div class="skill-box">
