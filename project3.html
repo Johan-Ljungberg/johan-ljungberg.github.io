@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finite Element Modeling & Verification in MATLAB and ANSYS | Johan Ljungberg</title>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --accent: #0284c7;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
+        .container { max-width: 800px; margin: 0 auto; padding: 0 1.5rem; }
+
+        header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem 0; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        nav a { color: var(--text); text-decoration: none; font-weight: 500; margin-left: 1.5rem; }
+        nav a:hover { color: var(--accent); }
+        .back-link { display: inline-block; margin-top: 2rem; color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+
+        .project-header { padding: 1.5rem 0 2rem; border-bottom: 1px solid var(--border); }
+        .project-header h1 { font-size: 2rem; margin-bottom: 0.75rem; line-height: 1.25; }
+        .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.25rem; }
+        .tag {
+            background: #e0f2fe; color: #0369a1; font-size: 0.78rem;
+            font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 4px;
+        }
+        .metrics-bar {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 1rem; margin-top: 1.5rem;
+        }
+        .metric-card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 8px; padding: 1rem;
+        }
+        .metric-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
+        .metric-value { font-size: 1.15rem; font-weight: 700; color: var(--text); margin-top: 0.2rem; }
+
+        .content { padding: 2rem 0 3rem; }
+        .content h2 { font-size: 1.35rem; margin: 2.25rem 0 0.75rem; color: var(--text); }
+        .content p { color: var(--muted); margin-bottom: 1rem; font-size: 1.02rem; }
+        .content ul { margin: 0 0 1.25rem 1.4rem; color: var(--muted); }
+        .content li { margin-bottom: 0.5rem; }
+
+        .figure {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 8px; padding: 1rem; margin: 1.5rem 0;
+        }
+        .figure img { width: 100%; max-height: 420px; object-fit: contain; border-radius: 4px; display: block; margin: 0 auto; }
+        .caption { font-size: 0.85rem; color: var(--muted); margin-top: 0.65rem; text-align: center; }
+
+        .data-table {
+            width: 100%; border-collapse: collapse; margin: 1.5rem 0;
+            background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+            font-size: 0.92rem;
+        }
+        .data-table th, .data-table td {
+            padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--border);
+        }
+        .data-table th {
+            background: #f1f5f9; color: var(--text); font-weight: 600;
+        }
+        .data-table td { color: var(--muted); }
+        .data-table tr:last-child td { border-bottom: none; }
+
+        footer { text-align: center; padding: 2.5rem 0; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <strong><a href="index.html" style="margin-left:0;">JOHAN LJUNGBERG</a></strong>
+                <div>
+                    <a href="index.html#projects">Projects</a>
+                    <a href="certificates.html">Certificates</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <a href="index.html#projects" class="back-link">← Back to All Projects</a>
+
+        <div class="project-header">
+            <h1>Finite Element Modeling &amp; Verification in MATLAB and ANSYS</h1>
+            <div class="tags">
+                <span class="tag">Computational Mechanics</span>
+                <span class="tag">ANSYS Workbench</span>
+                <span class="tag">MATLAB</span>
+                <span class="tag">Structural &amp; Thermal FEA</span>
+                <span class="tag">Mesh Convergence</span>
+            </div>
+            <p style="color: var(--muted); font-size: 1.08rem;">A computational mechanics study from Linköping University combining custom 2D finite element solvers programmed in MATLAB with structural and thermal simulations in ANSYS Workbench. Numerical models were cross-validated against analytical hand calculations while investigating symmetry boundary conditions, element shear locking, mapped meshing, and thermal singularities.</p>
+
+            <div class="metrics-bar">
+                <div class="metric-card">
+                    <div class="metric-label">Tools &amp; Solvers</div>
+                    <div class="metric-value">MATLAB &amp; ANSYS</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Validation Error</div>
+                    <div class="metric-value">&lt; 1.5% vs. Theory</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Physics Scope</div>
+                    <div class="metric-value">Structural &amp; Thermal</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="figure">
+                <img src="images/fea-conrod-stress.png" alt="Coupled Thermal-Structural Von Mises Stress on Connecting Rod">
+                <div class="caption">Figure 1: Coupled steady-state thermal and static structural von Mises stress distribution on a connecting rod, reaching 293.97 MPa in critical fillet Region D.</div>
+            </div>
+
+            <h2>1. Custom 2D Truss FEA Solver in MATLAB</h2>
+            <p>To verify finite element fundamentals from first principles, I implemented a 2D planar truss solver in MATLAB using the direct stiffness method. The program builds local element stiffness matrices, applies coordinate transformation matrices, assembles the global stiffness system, solves reduced equilibrium equations for nodal displacements, and recovers reaction forces and axial element stresses.</p>
+            <p>All MATLAB results were cross-checked against analytical hand calculations and ANSYS LINK180 models on both a symmetric two-bar structure and a nine-bar plane truss. Applying symmetry boundary conditions cut model size in half while reproducing the exact 9.77 mm vertical tip deflection and 312.5 MPa axial stress.</p>
+
+            <div class="figure">
+                <img src="images/fea-truss-matlab.png" alt="MATLAB Deformed Mesh Strain and Stress Output">
+                <div class="caption">Figure 2: Custom MATLAB solver output showing scaled deformed geometry, axial strain, and element stress across the nine-bar plane truss.</div>
+            </div>
+
+            <h2>2. Element Formulations, Locking &amp; Boundary Conditions</h2>
+            <p>Low-order continuum elements such as linear triangles and bilinear quadrilaterals carry only translational degrees of freedom and exhibit parasitic shear stiffness during bending when enhanced strain formulations are disabled. Comparing 1D beam elements against 2D and 3D solid elements on cantilever beams and clamped plates demonstrated how element order governs convergence speed.</p>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Element Type</th>
+                        <th>Element Order</th>
+                        <th>Elements Used</th>
+                        <th>Tip Deflection</th>
+                        <th>Deviation vs. Theory</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Analytical Euler-Bernoulli</td>
+                        <td>Exact Theory</td>
+                        <td>—</td>
+                        <td>22.426 mm</td>
+                        <td>Baseline</td>
+                    </tr>
+                    <tr>
+                        <td>1D Beam Element</td>
+                        <td>Cubic Hermitian</td>
+                        <td>1</td>
+                        <td>22.426 mm</td>
+                        <td>0.00%</td>
+                    </tr>
+                    <tr>
+                        <td>QUAD9 Continuum</td>
+                        <td>Quadratic, 9-node</td>
+                        <td>5</td>
+                        <td>22.274 mm</td>
+                        <td>0.68%</td>
+                    </tr>
+                    <tr>
+                        <td>QUAD8 Continuum</td>
+                        <td>Quadratic, 8-node</td>
+                        <td>5</td>
+                        <td>22.271 mm</td>
+                        <td>0.69%</td>
+                    </tr>
+                    <tr>
+                        <td>QUAD4 Continuum</td>
+                        <td>Linear, 4-node</td>
+                        <td>2,560</td>
+                        <td>22.170 mm</td>
+                        <td>1.14%</td>
+                    </tr>
+                    <tr>
+                        <td>CST Continuum</td>
+                        <td>Linear, 3-node</td>
+                        <td>8,000</td>
+                        <td>21.819 mm</td>
+                        <td>2.71%</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>Quadratic QUAD8 and QUAD9 elements matched the analytical cantilever deflection within 0.7% using only 5 elements, whereas linear CST elements remained 2.7% overly stiff even at 8,000 elements. Similarly, in 3D beam and plate modeling, utilizing symmetry and antisymmetry boundary conditions cut computational cost in half while preserving exact deflection profiles.</p>
+
+            <h2>3. Stress Concentrations &amp; Structured Mapped Meshing</h2>
+            <p>To resolve steep local stress gradients accurately without excessive node counts, geometries were sliced into four-sided sub-regions for structured mapped meshing with edge bias toward high-stress boundaries. Both a uniaxially loaded thin plate with a central circular hole and a 3D U-grooved cylindrical bar modeled with eighth-symmetry closely matched handbook stress concentration factors.</p>
+
+            <div class="figure">
+                <img src="images/fea-hole-mesh.png" alt="ANSYS Mapped Mesh Normal Stress around Circular Hole">
+                <div class="caption">Figure 3: Quarter-symmetry mapped quadrilateral mesh capturing the normal stress concentration around a circular hole, yielding K = 2.442 vs. 2.475 analytical.</div>
+            </div>
+
+            <ul>
+                <li><strong>Plate with Circular Hole:</strong> Achieved a numerical stress concentration factor of 2.442 compared to 2.475 from Roark's analytical formula, within 1.3% deviation.</li>
+                <li><strong>3D U-Grooved Tensile Bar:</strong> Sliced an eighth-symmetry solid model for structured hexahedral meshing, yielding a concentration factor of 2.536 against the 2.58 handbook value.</li>
+            </ul>
+
+            <h2>4. Steady-State Thermal Convergence &amp; Coupled Component Analysis</h2>
+            <p>Finally, thermal and coupled thermo-mechanical workflows were evaluated on two industrial cases: a convective cooling flange heat sink and an engine connecting rod.</p>
+            <ul>
+                <li><strong>Thermal Singularity &amp; Flange Optimization:</strong> Adaptive mesh refinement on a sharp-cornered cooling flange showed that while the temperature field converges, local heat flux diverges due to infinite gradient singularities at sharp internal corners. Adding a 1 mm fillet radius restored full heat flux convergence at 45.10 W per flange, and parametric sweeps proved that doubling flange length to 80 mm boosted heat rejection to 65.26 W, outperforming increases in back-plate thickness.</li>
+                <li><strong>Coupled Thermal-Structural Connecting Rod:</strong> Mapped steady-state temperatures between a 400 °C small-end bearing and a 50 °C crank-end bearing with external convection directly into a static structural model under a 20 kN axial and 6 kN transverse load, identifying a peak von Mises stress of 293.97 MPa in Region D.</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Johan Ljungberg • Mechanical Engineer</p>
+        </div>
+    </footer>
+
+</body>
+</html>
