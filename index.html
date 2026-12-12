@@ -71,11 +71,14 @@
             overflow: hidden; transition: transform 0.2s; display: flex; flex-direction: column;
         }
         .card:hover { transform: translateY(-3px); }
+        .card-img-link { display: block; text-decoration: none; }
         .card-img {
             width: 100%; height: 190px; object-fit: cover; display: block;
         }
         .card-body { padding: 1.25rem; display: flex; flex-direction: column; flex: 1; }
         .card-body h3 { margin-bottom: 0.5rem; font-size: 1.2rem; }
+        .card-body h3 a { color: var(--text); text-decoration: none; }
+        .card-body h3 a:hover { color: var(--accent); }
         .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
         .tag {
             background: #e0f2fe; color: #0369a1; font-size: 0.75rem;
@@ -114,7 +117,7 @@
                 <h1>Hi, I'm Johan.</h1>
                 <div class="subtitle">M.Sc. Student in Mechanical Engineering, Applied Mechanics</div>
                 <p>
-                    Fourth-year Mechanical Engineering student at Linköping University, specializing in Applied Mechanics. My studies and interests cover solid mechanics, computational and damage mechanics, advanced FEM, composite materials, and vehicle dynamics. I work as a Teaching Assistant in Solid Mechanics and Linear Algebra, and I broadened my perspective during an exchange semester studying the Frontiers of Artificial Intelligence of Things, innovation management and Chinese.
+                    Fourth-year Mechanical Engineering student at Linköping University, specializing in Applied Mechanics. My studies and interests cover solid mechanics, computational and damage mechanics, advanced FEM, composite materials, and artificial intelligence. This portfolio supplements my resume by showcasing selected hands-on engineering projects I have developed during my studies.
                 </p>
                 <div class="btn-group">
                     <a href="#projects" class="btn btn-primary">View My Projects</a>
@@ -132,9 +135,11 @@
                 
                 <!-- Project 1 -->
                 <div class="card">
-                    <img src="images/helios-hero.jpg" alt="Helios 3.0: The Firefighting Robot" class="card-img">
+                    <a href="project1.html" class="card-img-link">
+                        <img src="images/helios-hero.jpg" alt="Helios 3.0: The Firefighting Robot" class="card-img">
+                    </a>
                     <div class="card-body">
-                        <h3>Helios 3.0: The Firefighting Robot</h3>
+                        <h3><a href="project1.html">Helios 3.0: The Firefighting Robot</a></h3>
                         <div class="tags">
                             <span class="tag">B.Sc. Thesis</span>
                             <span class="tag">Mechatronics</span>
@@ -142,37 +147,41 @@
                             <span class="tag">LiDAR / SLAM</span>
                         </div>
                         <p>Developed the remote control system, 868 MHz LoRa radio link, emergency fail-safe braking, and 3D LiDAR integration for a 104 kg tracked firefighting robot.</p>
-                        <a href="project1.html" class="card-link">Read Case Study →</a>
+                        <a href="project1.html" class="card-link">Read about the project →</a>
                     </div>
                 </div>
 
                 <!-- Project 2 -->
                 <div class="card">
-                    <img src="images/youbike-hero.jpg" alt="Real-Time 30-Minute YouBike Availability Prediction using AI" class="card-img">
+                    <a href="project2.html" class="card-img-link">
+                        <img src="images/youbike-hero.jpg" alt="Real-Time 30-Minute YouBike Availability Prediction using AI" class="card-img">
+                    </a>
                     <div class="card-body">
-                        <h3>Real-Time 30-Minute YouBike Availability Prediction using AI</h3>
+                        <h3><a href="project2.html">Real-Time 30-Minute YouBike Availability Prediction using AI</a></h3>
                         <div class="tags">
                             <span class="tag">Exchange Project in AI</span>
                             <span class="tag">XGBoost</span>
                             <span class="tag">Real-Time IoT Pipeline</span>
                         </div>
                         <p>Built a live prediction pipeline monitoring ~375 Taipei bikeshare stations every minute to forecast station shortages 30 minutes ahead of rush hour.</p>
-                        <a href="project2.html" class="card-link">Read Case Study →</a>
+                        <a href="project2.html" class="card-link">Read about the project →</a>
                     </div>
                 </div>
 
                 <!-- Project 3 -->
                 <div class="card">
-                    <img src="images/fea-conrod-stress.png" alt="Finite Element Modeling & Verification in MATLAB and ANSYS" class="card-img">
+                    <a href="project3.html" class="card-img-link">
+                        <img src="images/fea-conrod-stress.png" alt="Finite Element Modeling & Verification in MATLAB and ANSYS" class="card-img">
+                    </a>
                     <div class="card-body">
-                        <h3>Finite Element Modeling &amp; Verification in MATLAB and ANSYS</h3>
+                        <h3><a href="project3.html">Finite Element Modeling &amp; Verification in MATLAB and ANSYS</a></h3>
                         <div class="tags">
                             <span class="tag">ANSYS Workbench</span>
                             <span class="tag">MATLAB</span>
                             <span class="tag">Computational Mechanics</span>
                         </div>
                         <p>Built custom 2D FEA solvers in MATLAB and verified structural, thermal, and coupled thermo-mechanical ANSYS models against analytical theory.</p>
-                        <a href="project3.html" class="card-link">Read Case Study →</a>
+                        <a href="project3.html" class="card-link">Read about the project →</a>
                     </div>
                 </div>
 
